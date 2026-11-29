@@ -20,3 +20,9 @@ Marketing website for **S&H Safety Solutions**, an occupational health and safet
 <img src="docs/mobile.jpg" alt="The site on a phone" width="260">
 
 Built as a single hand-written HTML page (no framework) and hosted on GitHub Pages.
+
+## Credits and privacy
+
+- Fonts: Sofia Sans and IBM Plex Mono, self-hosted under the SIL Open Font License 1.1 (`fonts/OFL.txt`).
+- Icons: Lucide (ISC license).
+- No cookies, analytics, forms or third-party requests. A privacy notice is at `#privacy`. It's a draft that should be reviewed by a lawyer.
