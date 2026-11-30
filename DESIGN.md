@@ -27,7 +27,8 @@ One action color (amber). The old coral accent is retired so the Contact button 
 
 ## Typography
 
-- **Sofia Sans** (300–800) for everything people read; **IBM Plex Mono** (500) only for small labels, eyebrows and step numbers.
+- **Satoshi** (400, 500, 700, 900; Indian Type Foundry, loaded from Fontshare under the ITF Free Font License) for everything people read; **IBM Plex Mono** (500, self-hosted, OFL) only for small labels, eyebrows and step numbers.
+- Display headlines use Satoshi 900 with −0.045em tracking.
 - Scale (desktop / phone): display 92/48px, h1 64/40, h2 48/32, h3 24/21, lead 21/18, body 17/16, small 14, label 12 mono uppercase +0.14em.
 - Headings 700, tracking −0.035em at display sizes, line height 1.02–1.1. Body line height 1.6, max 68 characters.
 
@@ -46,10 +47,17 @@ Radius 14px for cards and panels, 999px for buttons and chips. No drop shadows o
 - **Cards:** light cards use paper-2 and a paper-line border; dark cards use night-2 and night-line. No three-identical-card grids: services are a grouped list, steps a track.
 - **Inputs:** 52px tall, 1px border, 12px radius, label above, error text below in `#B42318`.
 
+## Stack
+
+Vite + React + TypeScript, Tailwind CSS v4 (base layer), GSAP 3 with ScrollTrigger and SplitText via `@gsap/react`. Hash routes (`#services`, `#services/osha`) keep every old link working. Deployed by GitHub Actions to GitHub Pages.
+
 ## Motion
 
 - Hero: WebGL contour terrain drifts slowly, tilts toward the pointer and flattens as you scroll. Static SVG contours when WebGL is missing; frozen frame with `prefers-reduced-motion`.
-- Sections: text and items fade up 24px once as they enter; the home statement highlights word by word with scroll; stats count up once.
+- Headlines: SplitText line reveal behind a mask (expo-out, 90ms stagger) on every page load.
+- Hero copy drifts up and fades as you scroll past it; the header tucks away on scroll down and returns on scroll up.
+- Sections: items fade up 28px once as they enter (ScrollTrigger.batch); the home statement brightens word by word, scrubbed to scroll; the steps track and truck are scrubbed; stats count up once.
+- Everything runs inside `gsap.matchMedia('(prefers-reduced-motion: no-preference)')`; with reduced motion the final state shows immediately.
 - Never block reading; nothing loops except the terrain.
 
 ## Imagery and icons

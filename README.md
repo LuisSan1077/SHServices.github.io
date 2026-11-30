@@ -4,7 +4,7 @@ Marketing website for **S&H Safety Solutions**, an occupational health and safet
 
 **[View the live site](https://luissan1077.github.io/SHServices.github.io/)**
 
-![S&H Safety Solutions home page](docs/home.jpg)
+![S&H Safety Solutions home page](public/docs/home.jpg)
 
 ## What I built
 
@@ -17,12 +17,23 @@ Marketing website for **S&H Safety Solutions**, an occupational health and safet
 - **Scroll storytelling:** stats count up, the core statement lights up word by word, and the seven-step engagement track fills as a truck drives along it.
 - **Design system** written down in [DESIGN.md](DESIGN.md): cinematic dark bands alternating with warm light reading sections, one amber action color.
 
-<img src="docs/mobile.jpg" alt="The site on a phone" width="260">
+<img src="public/docs/mobile.jpg" alt="The site on a phone" width="260">
 
 Built as a single hand-written HTML page (no framework) and hosted on GitHub Pages.
 
 ## Credits and privacy
 
-- Fonts: Sofia Sans and IBM Plex Mono, self-hosted under the SIL Open Font License 1.1 (`fonts/OFL.txt`).
+- Fonts: Satoshi by the Indian Type Foundry, loaded from Fontshare (ITF Free Font License; disclosed in the privacy notice). IBM Plex Mono, self-hosted under the SIL Open Font License 1.1 (`public/fonts/OFL.txt`).
+- Built with React (MIT), Vite (MIT), Tailwind CSS (MIT) and GSAP (free under GSAP's standard license).
 - Icons: Lucide (ISC license).
-- No cookies, analytics, forms or third-party requests. A privacy notice is at `#privacy`. It's a draft that should be reviewed by a lawyer.
+- No cookies, analytics or forms. The only outside request is the Satoshi font from Fontshare. A privacy notice is at `#privacy`. It's a draft that should be reviewed by a lawyer.
+
+## Development
+
+```bash
+npm install
+npm run dev      # local preview
+npm run build    # production build in dist/
+```
+
+Pushing to `main` builds and deploys through `.github/workflows/deploy.yml` (Pages source: GitHub Actions).
