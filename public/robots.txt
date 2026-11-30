@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://luissan1077.github.io/SHServices.github.io/sitemap.xml

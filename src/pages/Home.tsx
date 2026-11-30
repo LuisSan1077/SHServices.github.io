@@ -25,12 +25,6 @@ export const Home = () => (
           <a className="btn btn-line" href={PHONE_HREF}>Call {PHONE_DISPLAY}</a>
         </div>
         <p className="hero-more"><a className="link-strong" href="#services">See every service</a></p>
-        <dl className="proof">
-          <div><dt>Years of safety leadership experience</dt><dd>25+</dd></div>
-          <div><dt>Personnel trained during U.S. Army service</dt><dd>5,000+</dd></div>
-          <div><dt>Worksites audited</dt><dd>50+</dd></div>
-          <div><dt>Training delivered in English or Spanish</dt><dd>EN / ES</dd></div>
-        </dl>
       </div>
       <div className="hero-scene">
         <HazardWalk />

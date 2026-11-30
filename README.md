@@ -15,6 +15,7 @@ Marketing website for **S&H Safety Solutions**, an occupational health and safet
 - **Responsive layout** that works on phones, where most local-business traffic comes from.
 - **Hazard Walk:** the home hero is a line-drawn worksite explored with a flashlight. Six hazards light up, each naming the S&H services that address it, with a prefilled email button. Fully keyboard-accessible; fully lit for visitors who prefer reduced motion.
 - **Built to convert:** every chapter ends in an email action, emails open prefilled with a subject and a short template, and phones get a sticky Call / Email bar.
+- **Launch basics:** per-page titles and descriptions, Open Graph and Twitter preview image, favicon set and web manifest, robots.txt, sitemap.xml, and a custom 404 page.
 - **Design system** written down in [DESIGN.md](DESIGN.md): the "Field Manual" system: paper, ink and safety orange, numbered chapters, condensed display type.
 
 <img src="public/docs/mobile.jpg" alt="The site on a phone" width="260">

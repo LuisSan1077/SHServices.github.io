@@ -3,6 +3,7 @@ import { mailto } from "../lib/contact";
 
 type Hazard = {
   id: string;
+  short: string;
   x: number;
   y: number;
   category: string;
@@ -15,17 +16,17 @@ type Hazard = {
 
 // Every service named here is one S&H already lists on the Services and Training pages.
 const HAZARDS: Hazard[] = [
-  { id: "fall", x: 248, y: 196, category: "Fall protection", title: "Open scaffold edge", scene: "A work platform at height with a gap in the guardrail.",
+  { id: "fall", short: "Scaffold edge", x: 248, y: 196, category: "Fall protection", title: "Open scaffold edge", scene: "A work platform at height with a gap in the guardrail.",
     services: ["Competent Person Services", "Construction-Site Inspections", "Fall Protection programs"], topic: "Fall protection", link: "#services/competent" },
-  { id: "machine", x: 540, y: 470, category: "Machine safety", title: "Unguarded machine", scene: "Moving parts within reach while the machine runs.",
+  { id: "machine", short: "Machine", x: 540, y: 470, category: "Machine safety", title: "Unguarded machine", scene: "Moving parts within reach while the machine runs.",
     services: ["Machine Guarding Reviews", "Machine Guarding training", "OSHA Compliance"], topic: "Machine guarding", link: "#services/osha" },
-  { id: "electric", x: 712, y: 322, category: "Electrical safety", title: "Live electrical panel", scene: "A panel open during maintenance with no lock applied.",
+  { id: "electric", short: "Live panel", x: 712, y: 322, category: "Electrical safety", title: "Live electrical panel", scene: "A panel open during maintenance with no lock applied.",
     services: ["Lockout/Tagout", "Electrical Safety Observations", "Electrical Safety training"], topic: "Lockout/Tagout", link: "#services/osha" },
-  { id: "chemical", x: 400, y: 568, category: "Hazard communication", title: "Unlabeled chemical drum", scene: "A container with no label and no Safety Data Sheet nearby.",
+  { id: "chemical", short: "Chemical drum", x: 400, y: 568, category: "Hazard communication", title: "Unlabeled chemical drum", scene: "A container with no label and no Safety Data Sheet nearby.",
     services: ["Hazard Communication", "Safety Data Sheets", "Industrial Hygiene"], topic: "Hazard communication", link: "#services/ih" },
-  { id: "spill", x: 610, y: 664, category: "Slips, trips & falls", title: "Spill in a walkway", scene: "A wet floor in a busy aisle with no warning.",
+  { id: "spill", short: "Spill", x: 610, y: 664, category: "Slips, trips & falls", title: "Spill in a walkway", scene: "A wet floor in a busy aisle with no warning.",
     services: ["Warehouse Inspections", "Slips, Trips & Falls training", "Housekeeping"], topic: "Slips, trips and falls", link: "#services/audits" },
-  { id: "lift", x: 140, y: 560, category: "Ergonomics", title: "Awkward lift", scene: "A heavy box lifted from the floor with a bent back.",
+  { id: "lift", short: "Lifting", x: 140, y: 560, category: "Ergonomics", title: "Awkward lift", scene: "A heavy box lifted from the floor with a bent back.",
     services: ["Ergonomic Evaluations", "Material Handling", "Lifting"], topic: "Ergonomics", link: "#services/ergo" },
 ];
 
@@ -175,64 +176,82 @@ export const HazardWalk = () => {
     setFound((prev) => new Set(prev).add(h.id));
   };
 
-  const cardLeft = active.x > VIEW_W / 2;
+  const index = HAZARDS.indexOf(active);
 
   return (
-    <div className="walk" ref={wrapRef} onPointerMove={onPointerMove}>
-      <p className="walk-label">
-        <span>Hazard walk</span>
-        <span aria-hidden="true">{reduced ? "Select a hazard" : "Move the light · tap a marker"}</span>
-      </p>
-      <svg ref={svgRef} className="walk-scene" viewBox={`0 0 ${VIEW_W} ${VIEW_H}`} preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-        <defs>
-          <radialGradient id="walk-torch">
-            <stop offset="0" stopColor="#fff" />
-            <stop offset=".62" stopColor="#fff" stopOpacity=".7" />
-            <stop offset="1" stopColor="#fff" stopOpacity="0" />
-          </radialGradient>
-          <mask id="walk-mask">
-            <rect width={VIEW_W} height={VIEW_H} fill={reduced ? "#fff" : "#000"} />
-            {reduced ? null : <circle cx={light.x} cy={light.y} r={LIGHT_R * 1.6} fill="url(#walk-torch)" />}
-          </mask>
-        </defs>
-        <g stroke="#ffffff40"><Site /></g>
-        <g mask="url(#walk-mask)">
-          <circle cx={light.x} cy={light.y} r={LIGHT_R * 1.6} fill="#FFC40026" />
-          <g stroke="#F3EFE6"><Site /></g>
-        </g>
-      </svg>
-      <ul className="walk-markers" aria-label="Hazards in this worksite">
-        {HAZARDS.map((h, i) => (
-          <li key={h.id} style={spots[i] ? { left: spots[i].left, top: spots[i].top } : { visibility: "hidden" }}>
-            <button
-              type="button"
-              className={`marker${found.has(h.id) || reduced ? " found" : ""}${active.id === h.id ? " active" : ""}`}
-              aria-pressed={active.id === h.id}
-              aria-label={`Hazard ${i + 1}: ${h.title}`}
-              onClick={() => select(h)}
-              onFocus={() => select(h)}
-            >
-              {i + 1}
-            </button>
-          </li>
-        ))}
-      </ul>
-      <div className={`walk-card${cardLeft ? " left" : ""}`} aria-live="polite">
-        <p className="walk-card-meta">Hazard {HAZARDS.indexOf(active) + 1} of {HAZARDS.length} · {active.category}</p>
-        <h2 className="walk-card-title">{active.title}</h2>
-        <p className="walk-card-scene">{active.scene}</p>
-        <p className="walk-card-how">How S&amp;H helps</p>
-        <ul className="walk-card-list">
-          {active.services.map((s) => <li key={s}>{s}</li>)}
+    <div className="walk">
+      <div className="walk-top">
+        <span className="walk-title">Hazard walk</span>
+        <span className="walk-hint" aria-hidden="true">{reduced ? "Pick a hazard below" : "Move the light or pick a hazard"}</span>
+        <span className="walk-count" aria-live="polite">Found <b>{reduced ? HAZARDS.length : found.size}</b>/{HAZARDS.length}</span>
+      </div>
+      <div className="walk-stage" ref={wrapRef} onPointerMove={onPointerMove}>
+        <svg ref={svgRef} className="walk-scene" viewBox={`0 0 ${VIEW_W} ${VIEW_H}`} preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <defs>
+            <radialGradient id="walk-torch">
+              <stop offset="0" stopColor="#fff" />
+              <stop offset=".62" stopColor="#fff" stopOpacity=".7" />
+              <stop offset="1" stopColor="#fff" stopOpacity="0" />
+            </radialGradient>
+            <mask id="walk-mask">
+              <rect width={VIEW_W} height={VIEW_H} fill={reduced ? "#fff" : "#000"} />
+              {reduced ? null : <circle cx={light.x} cy={light.y} r={LIGHT_R * 1.6} fill="url(#walk-torch)" />}
+            </mask>
+          </defs>
+          <g stroke="#ffffff5c"><Site /></g>
+          <g mask="url(#walk-mask)">
+            <circle cx={light.x} cy={light.y} r={LIGHT_R * 1.6} fill="#FFC40026" />
+            <g stroke="#F3EFE6"><Site /></g>
+          </g>
+        </svg>
+        <ul className="walk-markers" aria-hidden="true">
+          {HAZARDS.map((h, i) => (
+            <li key={h.id} style={spots[i] ? { left: spots[i].left, top: spots[i].top } : { visibility: "hidden" }}>
+              <button
+                type="button"
+                tabIndex={-1}
+                className={`marker${found.has(h.id) || reduced ? " found" : ""}${active.id === h.id ? " active" : ""}`}
+                onClick={() => select(h)}
+              >
+                {i + 1}
+              </button>
+            </li>
+          ))}
         </ul>
-        <div className="walk-card-actions">
-          <a className="link-strong" href={mailto(`${active.topic} consultation`)}>Email about {active.topic.toLowerCase()}</a>
-          <a className="link-quiet" href={active.link}>Details</a>
+      </div>
+      <div className="walk-panel">
+        <div className="walk-tabs" role="group" aria-label="Hazards in this worksite">
+          {HAZARDS.map((h, i) => (
+            <button
+              key={h.id}
+              type="button"
+              className={`walk-tab${found.has(h.id) || reduced ? " found" : ""}`}
+              aria-pressed={active.id === h.id}
+              onClick={() => select(h)}
+            >
+              <span className="walk-tab-num">{i + 1}</span>
+              <span className="walk-tab-name">{h.short}</span>
+            </button>
+          ))}
+        </div>
+        <div className="walk-detail" aria-live="polite">
+          <div className="walk-detail-main">
+            <p className="walk-card-meta">Hazard {index + 1} of {HAZARDS.length} · {active.category}</p>
+            <h2 className="walk-card-title">{active.title}</h2>
+            <p className="walk-card-scene">{active.scene}</p>
+          </div>
+          <div className="walk-detail-side">
+            <p className="walk-card-how">How S&amp;H helps</p>
+            <ul className="walk-card-list">
+              {active.services.map((s) => <li key={s}>{s}</li>)}
+            </ul>
+            <div className="walk-card-actions">
+              <a className="link-strong" href={mailto(`${active.topic} consultation`)}>Email about {active.topic.toLowerCase()}</a>
+              <a className="link-quiet" href={active.link}>Details</a>
+            </div>
+          </div>
         </div>
       </div>
-      <p className="walk-count" aria-live="polite">
-        Hazards found <b>{reduced ? HAZARDS.length : found.size}</b> / {HAZARDS.length}
-      </p>
     </div>
   );
 };

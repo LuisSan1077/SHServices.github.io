@@ -4,7 +4,7 @@ The site reads like a well-made safety field manual crossed with real safety sig
 
 **Signature idea, the Hazard Walk:** the home hero is a dark, line-drawn worksite. A flashlight follows the pointer (or your finger), and six hazards light up. Each one opens a card naming the S&H services that address it, with a prefilled "Email about this" button. It explains the business before anyone reads a paragraph.
 
-**Conversion goal:** get a qualified visitor to email or call. Every chapter ends in an email action. Emails open prefilled with a subject and a short template. Phones get a sticky Call / Email bar. Proof (years, people trained, worksites, languages) sits beside the first call to action.
+**Conversion goal:** get a qualified visitor to email or call. Every chapter ends in an email action. Emails open prefilled with a subject and a short template. Phones get a sticky Call / Email bar. The hero keeps to one message and two actions; credentials live on the About and Founder pages.
 
 References studied (patterns only, nothing copied): Apple and Polestar style references (AnimatedWebs) for restraint and type scale; ANSI Z535 signage conventions for color roles.
 
@@ -39,6 +39,10 @@ One action color (orange). Yellow only for caution markers and focus. No gradien
 ## Spacing and layout
 
 8px base: 4, 8, 12, 16, 24, 32, 48, 64, 96, 128. Chapters: 128px vertical on desktop, 80px on phones. Content width 1240px; reading width 640px. Chapters are separated by 2px ink rules, not floating cards.
+
+## Texture
+
+A faint paper grain on light sections, a blueprint grid on dark chapters, and a square-dot grid in the Hazard Walk and the closing chapter. All are low-contrast backgrounds that never sit behind text at a level that affects readability.
 
 ## Shape and depth
 
