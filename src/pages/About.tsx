@@ -1,4 +1,4 @@
-import { Steps } from "../components/content";
+import { Procedure, Steps } from "../components/content";
 
 // Copy ported verbatim from the previous site.
 export const About = () => (
@@ -48,26 +48,8 @@ export const About = () => (
         <span className="eyebrow">Our Approach</span>
         <h2 className="h-l">Identify. Assess. Control. Train. Implement. Measure. Improve.</h2>
       </div>
-      <div className="road" aria-hidden="true">
-        <div className="road-stage">
-          <div className="truck">
-            <svg viewBox="0 0 120 64" width="66" height="35" role="img" aria-label="construction truck">
-              <g className="t-dust"><circle cx="8" cy="52" r="3"/><circle cx="2" cy="47" r="2.2"/><circle cx="12" cy="44" r="1.8"/></g>
-              <rect x="20" y="30" width="46" height="18" rx="2" fill="#E8A42A"/>
-              <path d="M20 30 L20 20 Q20 18 22 18 L44 18 Q47 18 49 21 L55 30 Z" fill="#FFB42E"/>
-              <rect x="25" y="21" width="16" height="9" rx="1.5" fill="#1B140A" opacity=".82"/>
-              <rect x="66" y="22" width="40" height="26" rx="2.5" fill="#FFB42E"/>
-              <rect x="70" y="26" width="32" height="7" rx="1" fill="#8A5A12"/>
-              <path d="M66 48 h40" stroke="#8A5A12" strokeWidth="2"/>
-              <circle className="wheel" cx="40" cy="50" r="9" fill="#17120A"/><circle cx="40" cy="50" r="3.4" fill="#E8A42A"/>
-              <circle className="wheel" cx="86" cy="50" r="9" fill="#17120A"/><circle cx="86" cy="50" r="3.4" fill="#E8A42A"/>
-              <rect x="106" y="34" width="4" height="8" rx="1" fill="#E8A42A"/>
-              <circle className="t-beacon" cx="33" cy="15" r="2.6" fill="#FF8A3C"/>
-            </svg>
-          </div>
-        </div>
-      </div>
-      <div className="steps" id="aboutSteps"><Steps /></div>
+      <Procedure />
+      <ol className="steps"><Steps /></ol>
     </div>
   </section>
 

@@ -13,9 +13,9 @@ Marketing website for **S&H Safety Solutions**, an occupational health and safet
 - **Trust builders:** a seven-step engagement process, guiding principles, the founder's U.S. Army safety background and headline numbers.
 - **Contact flow** with click-to-call and email, plus a form that falls back to the visitor's email app if sending fails.
 - **Responsive layout** that works on phones, where most local-business traffic comes from.
-- **Living contour-map background:** a hand-written WebGL terrain, drawn as amber survey lines, that drifts, tilts toward the pointer and flattens as you scroll. Falls back to still contours without WebGL and freezes for visitors who prefer reduced motion.
-- **Scroll storytelling:** stats count up, the core statement lights up word by word, and the seven-step engagement track fills as a truck drives along it.
-- **Design system** written down in [DESIGN.md](DESIGN.md): cinematic dark bands alternating with warm light reading sections, one amber action color.
+- **Hazard Walk:** the home hero is a line-drawn worksite explored with a flashlight. Six hazards light up, each naming the S&H services that address it, with a prefilled email button. Fully keyboard-accessible; fully lit for visitors who prefer reduced motion.
+- **Built to convert:** every chapter ends in an email action, emails open prefilled with a subject and a short template, and phones get a sticky Call / Email bar.
+- **Design system** written down in [DESIGN.md](DESIGN.md): the "Field Manual" system: paper, ink and safety orange, numbered chapters, condensed display type.
 
 <img src="public/docs/mobile.jpg" alt="The site on a phone" width="260">
 
@@ -23,7 +23,7 @@ Built as a single hand-written HTML page (no framework) and hosted on GitHub Pag
 
 ## Credits and privacy
 
-- Fonts: Satoshi by the Indian Type Foundry, loaded from Fontshare (ITF Free Font License; disclosed in the privacy notice). IBM Plex Mono, self-hosted under the SIL Open Font License 1.1 (`public/fonts/OFL.txt`).
+- Fonts: Satoshi by the Indian Type Foundry, loaded from Fontshare (ITF Free Font License; disclosed in the privacy notice). Anton and IBM Plex Mono, self-hosted under the SIL Open Font License 1.1 (`public/fonts/OFL.txt`).
 - Built with React (MIT), Vite (MIT), Tailwind CSS (MIT) and GSAP (free under GSAP's standard license).
 - Icons: Lucide (ISC license).
 - No cookies, analytics or forms. The only outside request is the Satoshi font from Fontshare. A privacy notice is at `#privacy`. It's a draft that should be reviewed by a lawyer.

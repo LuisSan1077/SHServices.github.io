@@ -7,8 +7,7 @@ import { Industries } from "./pages/Industries";
 import { Privacy } from "./pages/Privacy";
 import { Services } from "./pages/Services";
 import { Training } from "./pages/Training";
-import { CtaBand, Footer, Header } from "./components/chrome";
-import { Terrain } from "./motion/terrain";
+import { CtaBand, Footer, Header, MobileBar } from "./components/chrome";
 import { useSiteMotion } from "./motion/useSiteMotion";
 
 const PAGES = {
@@ -48,7 +47,6 @@ export const App = () => {
     const target = route.target ? document.getElementById(`svc-${route.target}`) : null;
     if (target) target.scrollIntoView();
     else window.scrollTo(0, 0);
-    Terrain.mount(mainRef.current?.querySelector<HTMLElement>(".hero,.phero") ?? null);
   }, [route]);
 
   useSiteMotion(mainRef, route.page);
@@ -67,6 +65,7 @@ export const App = () => {
       </main>
       {route.page === "contact" ? null : <CtaBand />}
       <Footer />
+      <MobileBar />
     </>
   );
 };

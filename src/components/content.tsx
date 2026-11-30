@@ -34,10 +34,10 @@ export const HomeServices = () => (
 export const Steps = () => (
   <>
     {STEPS.map(([h, p]) => (
-      <div className="step" key={h}>
+      <li className="step" key={h}>
         <h3>{h}</h3>
         <p>{p}</p>
-      </div>
+      </li>
     ))}
   </>
 );
@@ -195,4 +195,11 @@ export const IndustryList = () => (
       </div>
     ))}
   </>
+);
+
+// Hazard-stripe progress bar; its fill is scrubbed to scroll by useSiteMotion.
+export const Procedure = () => (
+  <div className="procedure" aria-hidden="true">
+    <div className="procedure-fill" />
+  </div>
 );

@@ -1,65 +1,67 @@
-# S&H Safety Solutions · Design system
+# S&H Safety Solutions · Design system: "Field Manual"
 
-Direction: **survey map at dusk.** Cinematic dark sections (hero, engagement steps, founder quote, call to action, footer) alternate with warm, light reading sections, the way Apple's product pages switch between dark showcase bands and bright explanation. The brand's safety amber stays the one action color. The signature visual is a living 3D contour map, like a site survey drawn in light, behind the hero.
+The site reads like a well-made safety field manual crossed with real safety signage: warm paper, black ink, safety orange, big condensed headlines, numbered chapters and inspection checklists. Safety signage is designed to be read fast, from a distance, by everyone, so the visual language and the accessibility goals point the same way.
 
-Not based on UXKIN examples (not connected). Built from the existing brand plus the person's request for an Apple-style mix of dark and light.
+**Signature idea, the Hazard Walk:** the home hero is a dark, line-drawn worksite. A flashlight follows the pointer (or your finger), and six hazards light up. Each one opens a card naming the S&H services that address it, with a prefilled "Email about this" button. It explains the business before anyone reads a paragraph.
+
+**Conversion goal:** get a qualified visitor to email or call. Every chapter ends in an email action. Emails open prefilled with a subject and a short template. Phones get a sticky Call / Email bar. Proof (years, people trained, worksites, languages) sits beside the first call to action.
+
+References studied (patterns only, nothing copied): Apple and Polestar style references (AnimatedWebs) for restraint and type scale; ANSI Z535 signage conventions for color roles.
 
 ## Color
 
 | Token | Value | Role |
 |---|---|---|
-| `--night` | `#0E0C09` | Dark sections, hero, footer background |
-| `--night-2` | `#17140F` | Raised surfaces on dark |
-| `--night-line` | `#2C271F` | Borders and dividers on dark |
-| `--paper` | `#F5F2EC` | Light section background |
-| `--paper-2` | `#ECE7DD` | Alternate light band, quiet cards |
-| `--paper-line` | `#DDD6C8` | Borders and dividers on light |
-| `--ink` | `#16130E` | Text on light (16.9:1 on paper) |
-| `--ink-2` | `#5B5447` | Secondary text on light (6.9:1) |
-| `--snow` | `#F3EEE4` | Text on dark |
-| `--snow-2` | `#A39A8A` | Secondary text on dark (6.6:1) |
-| `--amber` | `#FFB42E` | Primary: buttons, terrain lines, highlights on dark |
-| `--amber-ink` | `#17120A` | Text on amber buttons |
-| `--amber-deep` | `#9A5800` | Amber text and links on light (5.6:1 on paper) |
-| `--amber-wash` | `#FFF1D6` | Highlight background on light |
+| `--paper` | `#F3EFE6` | Page background |
+| `--paper-2` | `#E9E3D6` | Alternate band, cards on paper |
+| `--ink` | `#121110` | Text, rules, borders, dark bands |
+| `--ink-2` | `#4A453D` | Secondary text on paper |
+| `--muted` | `#6A6357` | Labels, metadata on paper |
+| `--night` | `#151310` | Dark scene and dark chapters |
+| `--snow` | `#F3EFE6` | Text on dark |
+| `--snow-2` | `#B8AF9F` | Secondary text on dark |
+| `--orange` | `#FF5B1A` | Primary action fill, marks and rules |
+| `--orange-display` | `#E04B14` | Orange headline text on paper (3.5:1, large text) |
+| `--orange-ink` | `#B23B00` | Orange text and links on paper |
+| `--yellow` | `#FFC400` | Caution markers, focus ring |
+| `--action-ink` | `#170700` | Text on orange buttons |
 
-One action color (amber). The old coral accent is retired so the Contact button and the main call to action look the same.
+One action color (orange). Yellow only for caution markers and focus. No gradient text. All text pairs meet WCAG AA (checked with axe-core).
 
 ## Typography
 
-- **Satoshi** (400, 500, 700, 900; Indian Type Foundry, loaded from Fontshare under the ITF Free Font License) for everything people read; **IBM Plex Mono** (500, self-hosted, OFL) only for small labels, eyebrows and step numbers.
-- Display headlines use Satoshi 900 with −0.045em tracking.
-- Scale (desktop / phone): display 92/48px, h1 64/40, h2 48/32, h3 24/21, lead 21/18, body 17/16, small 14, label 12 mono uppercase +0.14em.
-- Headings 700, tracking −0.035em at display sizes, line height 1.02–1.1. Body line height 1.6, max 68 characters.
+- **Anton** (self-hosted, SIL OFL): display only, uppercase chapter titles and big numbers.
+- **Satoshi** (Fontshare, ITF Free Font License, loaded from Fontshare and disclosed in the privacy notice): everything people read.
+- **IBM Plex Mono** 500 (self-hosted, OFL): chapter numbers, labels, codes such as 29 CFR references.
+- Scale (desktop / phone): display 104/52, h1 80/44, h2 52/34, h3 24/21, lead 20/18, body 17/16, small 14, label 12 mono +0.14em.
+- Body line height 1.6, max 66 characters. Display line height 0.95.
 
-## Spacing
+## Spacing and layout
 
-8px base: 8, 12, 16, 24, 32, 48, 64, 96, 144. Sections 144px tall padding on desktop, 88px on phones. Content width 1200px; reading width 680px.
+8px base: 4, 8, 12, 16, 24, 32, 48, 64, 96, 128. Chapters: 128px vertical on desktop, 80px on phones. Content width 1240px; reading width 640px. Chapters are separated by 2px ink rules, not floating cards.
 
 ## Shape and depth
 
-Radius 14px for cards and panels, 999px for buttons and chips. No drop shadows on light; dark sections get depth from light (the terrain glow), not shadows.
+Square corners everywhere, except circular hazard markers. Depth comes from a hard offset shadow (4px 4px 0 ink) on primary buttons and hazard cards, like a printed label. No soft shadows.
 
 ## Components
 
-- **Buttons:** primary = amber pill with amber-ink text; secondary = 1px outline in the section's text color; quiet = text link with arrow. Hover lifts brightness, focus shows a 3px amber ring offset 3px.
-- **Navigation:** sticky translucent bar, dark over the hero, blurred background; collapses to a full-screen menu under 900px.
-- **Cards:** light cards use paper-2 and a paper-line border; dark cards use night-2 and night-line. No three-identical-card grids: services are a grouped list, steps a track.
-- **Inputs:** 52px tall, 1px border, 12px radius, label above, error text below in `#B42318`.
+- **Primary button:** orange fill, 2px ink border, hard offset shadow; pressing removes the offset. 52px tall.
+- **Secondary button:** paper fill, 2px ink border. On dark: transparent with snow border.
+- **Text link:** ink text with a 3px orange underline.
+- **Chapter head:** mono chapter number (01, 02…) + Anton title + 2px rule.
+- **Checklist:** square checkbox that ticks when scrolled into view (static with reduced motion).
+- **Mobile action bar:** fixed bottom, Call and Email, 56px, safe-area aware.
+- **Focus:** 3px solid yellow outline with an ink ring, visible on paper and dark.
+
+## Motion (web-studio motion-ux rules)
+
+- Hazard Walk flashlight follows the pointer with a short ease; hazards found are counted. Keyboard: each hazard is a button, and focusing one moves the light to it.
+- Headlines: Anton lines slide up behind a mask (expo-out, 80ms stagger).
+- Chapters: items rise 24px and fade in once; checklists tick in sequence; the seven-step procedure fills a hazard-stripe bar scrubbed to scroll; numbers count up once.
+- Primary buttons: offset shadow collapses on press (120ms).
+- `prefers-reduced-motion`: the scene is fully lit, everything shows in its final state, nothing is scrubbed.
 
 ## Stack
 
-Vite + React + TypeScript, Tailwind CSS v4 (base layer), GSAP 3 with ScrollTrigger and SplitText via `@gsap/react`. Hash routes (`#services`, `#services/osha`) keep every old link working. Deployed by GitHub Actions to GitHub Pages.
-
-## Motion
-
-- Hero: WebGL contour terrain drifts slowly, tilts toward the pointer and flattens as you scroll. Static SVG contours when WebGL is missing; frozen frame with `prefers-reduced-motion`.
-- Headlines: SplitText line reveal behind a mask (expo-out, 90ms stagger) on every page load.
-- Hero copy drifts up and fades as you scroll past it; the header tucks away on scroll down and returns on scroll up.
-- Sections: items fade up 28px once as they enter (ScrollTrigger.batch); the home statement brightens word by word, scrubbed to scroll; the steps track and truck are scrubbed; stats count up once.
-- Everything runs inside `gsap.matchMedia('(prefers-reduced-motion: no-preference)')`; with reduced motion the final state shows immediately.
-- Never block reading; nothing loops except the terrain.
-
-## Imagery and icons
-
-No photos and no stock. Visual weight comes from type, the terrain, contour linework and the existing line icons (stroke 2, round joins).
+Vite + React + TypeScript, Tailwind CSS v4 (base layer), GSAP 3 (ScrollTrigger, SplitText) via `@gsap/react`. Hash routes keep old links working (`#services`, `#services/osha`). Deployed by GitHub Actions to GitHub Pages.
