@@ -41,7 +41,6 @@ html{-webkit-text-size-adjust:100%}
 body{margin:0;min-height:100svh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font-family:Satoshi,Inter,"Helvetica Neue",Arial,system-ui,sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   background:
-    radial-gradient(50% 40% at 50% 0%,rgba(245,196,0,.12),transparent 70%),
     linear-gradient(rgba(22,21,15,.035) 1px,transparent 1px) 0 0/24px 24px,
     linear-gradient(90deg,rgba(22,21,15,.035) 1px,transparent 1px) 0 0/24px 24px,
     linear-gradient(rgba(22,21,15,.04) 1px,transparent 1px) 0 0/120px 120px,
@@ -66,6 +65,11 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cu
 @keyframes drift1{50%{transform:translate(18px,-6px) rotate(.6deg)}to{transform:translate(34px,16px) rotate(1deg)}}
 @keyframes drift2{50%{transform:translate(-14px,8px) rotate(-.5deg)}to{transform:translate(-32px,-14px) rotate(-.9deg)}}
 @media (prefers-reduced-motion:reduce){.bp1{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 560 400%22%3E%3Cg stroke=%22%2316150F%22 fill=%22none%22 stroke-linecap=%22square%22 stroke-opacity=%22.22%22 stroke-width=%221%22%3E %3Crect x=%2230%22 y=%2240%22 width=%22490%22 height=%22330%22/%3E%3Crect x=%2236%22 y=%2246%22 width=%22478%22 height=%22318%22 stroke-opacity=%22.12%22/%3E %3Cpath d=%22M210 46v120M210 206v158M36 230h120M196 230h120M316 140v224M316 140h80M436 140h78%22/%3E %3Cpath d=%22M210 166a40 40 0 0 1 40 0%22 stroke-dasharray=%223 3%22%3E%3C/path%3E%3Cpath d=%22M210 166h40%22/%3E%3Cpath d=%22M156 230a40 40 0 0 0 0 -40%22 stroke-dasharray=%223 3%22%3E%3C/path%3E%3Cpath d=%22M396 140a40 40 0 0 1 40 0%22 stroke-dasharray=%223 3%22%3E%3C/path%3E %3Crect x=%22340%22 y=%22230%22 width=%22150%22 height=%22110%22/%3E %3Cpath d=%22M340 246h150M340 262h150M340 278h150M340 294h150M340 310h150M340 326h150M415 230v110%22 stroke-opacity=%22.14%22/%3E %3Cpath d=%22M30 20h490M30 14v12M520 14v12M210 14v12%22 stroke-opacity=%22.16%22/%3E%3Cpath d=%22M10 40v330M4 40h12M4 370h12M4 230h12%22 stroke-opacity=%22.16%22/%3E %3Cg stroke-opacity=%22.16%22%3E%3Ccircle cx=%2270%22 cy=%22300%22 r=%2214%22/%3E%3Cpath d=%22M70 286v28M56 300h28%22/%3E%3C/g%3E%3Cg stroke-opacity=%22.2%22%3E%3Cpath d=%22M110 100h50l-10-8M160 100l-10 8%22/%3E%3C/g%3E %3Crect x=%2256%22 y=%2270%22 width=%2240%22 height=%2224%22 stroke-opacity=%22.14%22/%3E%3Crect x=%22250%22 y=%22270%22 width=%2244%22 height=%2260%22 stroke-opacity=%22.14%22/%3E %3C/g%3E%3Cg fill=%22%2316150F%22 fill-opacity=%22.28%22 font-family=%22ui-monospace,Menlo,monospace%22 font-size=%2210%22%3E %3Ctext x=%22265%22 y=%2211%22%3E48%27-0%22%3C/text%3E%3Ctext x=%22100%22 y=%22125%22%3EEXIT%3C/text%3E%3Ctext x=%22232%22 y=%22100%22%3EOFFICE%3C/text%3E%3Ctext x=%2260%22 y=%22160%22%3ETRAINING%3C/text%3E%3Ctext x=%22400%22 y=%22200%22%3EWAREHOUSE%3C/text%3E%3Ctext x=%22372%22 y=%22358%22%3ESTAIR%3C/text%3E%3Ctext x=%2252%22 y=%22270%22%3EFIRST AID%3C/text%3E %3C/g%3E%3C/svg%3E");animation:none}.bp2{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 560 400%22%3E%3Cg stroke=%22%2316150F%22 fill=%22none%22 stroke-linecap=%22square%22 stroke-opacity=%22.22%22 stroke-width=%221%22%3E %3Crect x=%2240%22 y=%2230%22 width=%22490%22 height=%22340%22/%3E%3Crect x=%2246%22 y=%2236%22 width=%22478%22 height=%22328%22 stroke-opacity=%22.12%22/%3E %3Cpath d=%22M46 170h170M256 170h268M300 36v134M200 170v194M380 170v194%22/%3E%3Cpath d=%22M216 170a40 40 0 0 0 40 0%22 stroke-dasharray=%223 3%22%3E%3C/path%3E %3Cpath d=%22M60 60h120v90H60z%22 stroke-opacity=%22.14%22/%3E%3Cpath d=%22M60 80h120M60 100h120M60 120h120%22 stroke-opacity=%22.1%22/%3E %3Cpath d=%22M400 200h110v40H400zM400 260h110v40H400zM400 320h110v30H400z%22 stroke-opacity=%22.16%22/%3E %3Cpath d=%22M230 250h120%22 stroke-dasharray=%228 6%22 stroke-opacity=%22.24%22%3E%3C/path%3E%3Cpath d=%22M230 300h120%22 stroke-dasharray=%228 6%22 stroke-opacity=%22.16%22%3E%3C/path%3E%3Cpath d=%22M340 244l10 6-10 6%22 stroke-opacity=%22.22%22/%3E %3Ccircle cx=%22120%22 cy=%22260%22 r=%2240%22 stroke-opacity=%22.14%22 stroke-dasharray=%222 4%22%3E%3C/circle%3E%3Ccircle cx=%22120%22 cy=%22260%22 r=%223%22/%3E %3Cpath d=%22M40 386h490M40 380v12M530 380v12%22 stroke-opacity=%22.16%22/%3E %3C/g%3E%3Cg fill=%22%2316150F%22 fill-opacity=%22.28%22 font-family=%22ui-monospace,Menlo,monospace%22 font-size=%2210%22%3E %3Ctext x=%22420%22 y=%22194%22%3ERACKING%3C/text%3E%3Ctext x=%22240%22 y=%22240%22%3EFORKLIFT LANE%3C/text%3E%3Ctext x=%2292%22 y=%22214%22%3EMUSTER%3C/text%3E%3Ctext x=%22330%22 y=%22100%22%3ELOADING DOCK%3C/text%3E%3Ctext x=%22270%22 y=%22397%22%3E52%27-6%22%3C/text%3E %3C/g%3E%3C/svg%3E");animation:none}}
+
+/* dithered pixel glow behind the hero: an ordered-dither gradient that slowly drifts and breathes */
+.px{position:fixed;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none;image-rendering:pixelated;animation:breathe 9s ease-in-out infinite}
+@keyframes breathe{0%,100%{opacity:.75}50%{opacity:1}}
+body[data-page] .px{opacity:.45;animation:none}
 
 /* nav */
 .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px;padding:0 clamp(16px,3vw,40px)}
@@ -259,7 +263,7 @@ fieldset.f{margin:0;padding:0;border:0}
   .creds{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;font-size:12.5px;text-align:left}
   .creds svg{flex:none}
   .logo-t{display:none}
-  .links{gap:0}.link{padding:0 10px;font-size:14.5px}.link--c{display:none}
+  .links{gap:0}.link{padding:0 8px;font-size:14px}.link--c{display:none}
   .nav .btn{padding:0 14px;font-size:13.5px}
   .psign-body{grid-template-columns:1fr;justify-items:center;text-align:center}
   .psign-l:last-child{text-align:center}
@@ -333,11 +337,13 @@ body[data-page=services] .pages{width:min(880px,100%)}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<canvas class="px" id="px" aria-hidden="true"></canvas>
 <div class="bp" aria-hidden="true"><span class="bp1"></span><span class="bp2"></span></div>
 
 <header class="nav">
-  <a class="logo" href="#" data-home aria-label="S&amp;H Safety Solutions, home"><span class="logo-chip" aria-hidden="true">S&amp;H</span><span class="logo-t">S&amp;H Safety Solutions</span></a>
+  <span class="logo"><span class="logo-chip" aria-hidden="true">S&amp;H</span><span class="logo-t">S&amp;H Safety Solutions</span></span>
   <nav class="links" aria-label="Main">
+    <a class="link" href="#" data-home data-nav="home">Home</a>
     <a class="link" href="#services">Services</a>
     <a class="link" href="#about">About</a>
     <a class="link link--c" href="#contact">Contact</a>
@@ -371,7 +377,7 @@ body[data-page=services] .pages{width:min(880px,100%)}
   </ul>
 </section>
 <div class="pages" id="pages">
-  <a class="back" href="#" data-home>← Home</a>
+
 
       <section class="view" data-view="services" hidden>
         <h2 tabindex="-1">What's going on at your site?</h2>
@@ -711,7 +717,7 @@ function route(){
   if (!key || key === "main"){
     delete document.body.dataset.page;
     document.title = HOME_TITLE; $("meta[name=description]").content = HOME_DESC;
-    $$(".link").forEach(l => l.removeAttribute("aria-current"));
+    $$(".link").forEach(l => l.dataset.nav === "home" ? l.setAttribute("aria-current", "page") : l.removeAttribute("aria-current"));
     return;
   }
   let view = key, meta = PAGES[key];
@@ -736,6 +742,33 @@ if (!R()) addEventListener("pointerdown", e => {
   r.style.left = e.clientX + "px"; r.style.top = e.clientY + "px";
   document.body.appendChild(r); r.addEventListener("animationend", () => r.remove());
 }, {passive:true});
+
+
+/* ---------- dithered glow: Bayer-matrix pixels, centre drifts slowly ---------- */
+{
+  const cv = $("#px"), ctx = cv.getContext("2d");
+  const B = [0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
+  let W = 0, H = 0, cell = 10, last = 0;
+  function size(){ cell = innerWidth < 760 ? 8 : 10; W = Math.ceil(innerWidth / cell); H = Math.ceil(innerHeight / cell); cv.width = W * cell; cv.height = H * cell; }
+  function draw(time){
+    const s = time / 1000;
+    const cx = W * (.5 + Math.sin(s * .11) * .05), cy = H * (.34 + Math.cos(s * .09) * .05);
+    const rx = W * (innerWidth < 760 ? .62 : .42), ry = H * .46;
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++){
+      const p = 1 - Math.hypot((x - cx) / rx, (y - cy) / ry);
+      if (p <= 0 || p <= B[(y & 3) * 4 + (x & 3)] / 16) continue;
+      ctx.fillStyle = "rgba(245,196,0," + (.06 + p * .2).toFixed(3) + ")";
+      ctx.fillRect(x * cell, y * cell, cell - 1, cell - 1);
+    }
+  }
+  size(); draw(0);
+  addEventListener("resize", () => { size(); draw(performance.now()); });
+  if (!R()){
+    const loop = t => { if (!document.hidden && t - last > 160){ last = t; draw(t); } requestAnimationFrame(loop); };
+    requestAnimationFrame(loop);
+  }
+}
 
 /* ---------- the sign counts up once ---------- */
 const digits = $$("#digits .digit");
