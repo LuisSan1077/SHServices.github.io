@@ -1,40 +1,27 @@
 # S&H Safety Solutions · Website
 
-Marketing website for **S&H Safety Solutions**, an occupational health and safety consulting firm that helps organizations prevent injuries, meet OSHA requirements and build safety into everyday operations.
+Website for **S&H Safety Solutions Inc.**, an occupational health and safety consulting firm in Fort Lauderdale, Florida, led by Luis Sanchez. The site has one goal: get visitors to request a consultation.
 
 **[View the live site](https://luissan1077.github.io/SHServices.github.io/)**
 
-![S&H Safety Solutions home page](public/docs/home.jpg)
+## What's on it
 
-## What I built
+- **One-screen home page:** headline, two buttons, a "days without a lost-time injury" safety sign that flips up to 365, and a credentials row, over a faint blueprint background that drifts slowly.
+- **Services, starting from the problem:** visitors pick their situation (an OSHA citation, an incident, training needs and so on) and see the matching services, with details and an Add button for each.
+- **About as a jobsite ID badge:** Luis's credentials on a hanging badge, next to his background, education, approach and industries.
+- **Contact:** a short form that writes the consultation email for the visitor, including the situation and services they picked. Luis's email address isn't shown on the page.
+- **Launch basics:** page titles and descriptions per view, link-preview image, favicons, web manifest, robots.txt, sitemap.xml, a 404 page, and privacy, terms and accessibility pages (the legal pages are drafts for a lawyer to review).
+- **Accessibility:** keyboard navigation, visible focus, a skip link, WCAG AA contrast, and all motion turned off for visitors who prefer reduced motion.
 
-- **Positioning and copy structure** that leads with outcomes (protecting people, reducing risk, strengthening safety culture) and moves visitors toward one action: scheduling a consultation.
-- **Service pages for each buyer need:** OSHA compliance through incident investigation, employee and supervisor training (OSHA 10-Hour, First Aid and CPR, supervisor leadership), and the industries served.
-- **Trust builders:** a seven-step engagement process, guiding principles, the founder's U.S. Army safety background and headline numbers.
-- **Contact flow** with click-to-call and email, plus a form that falls back to the visitor's email app if sending fails.
-- **Responsive layout** that works on phones, where most local-business traffic comes from.
-- **Hazard Walk:** the home hero is a line-drawn worksite explored with a flashlight. Six hazards light up, each naming the S&H services that address it, with a prefilled email button. Fully keyboard-accessible; fully lit for visitors who prefer reduced motion.
-- **Built to convert:** every chapter ends in an email action, emails open prefilled with a subject and a short template, and phones get a sticky Call / Email bar.
-- **Launch basics:** per-page titles and descriptions, Open Graph and Twitter preview image, favicon set and web manifest, robots.txt, sitemap.xml, and a custom 404 page.
-- **Design system** written down in [DESIGN.md](DESIGN.md): the "Field Manual" system: paper, ink and safety orange, numbered chapters, condensed display type.
+## How it's built
 
-<img src="public/docs/mobile.jpg" alt="The site on a phone" width="260">
+Plain static files, no build step: `index.html` holds the whole site (styles, script and two embedded fonts), and the pages switch by link (`#services`, `#about`, `#contact`, `#privacy`, `#terms`, `#accessibility`).
 
-Built as a single hand-written HTML page (no framework) and hosted on GitHub Pages.
+Pushing to `main` publishes the site through `.github/workflows/deploy.yml` (Settings → Pages → Source: GitHub Actions).
 
-## Credits and privacy
+## Credits and licenses
 
-- Fonts: Satoshi by the Indian Type Foundry, loaded from Fontshare (ITF Free Font License; disclosed in the privacy notice). Anton and IBM Plex Mono, self-hosted under the SIL Open Font License 1.1 (`public/fonts/OFL.txt`).
-- Built with React (MIT), Vite (MIT), Tailwind CSS (MIT) and GSAP (free under GSAP's standard license).
-- Icons: Lucide (ISC license).
-- No cookies, analytics or forms. The only outside request is the Satoshi font from Fontshare. A privacy notice is at `#privacy`. It's a draft that should be reviewed by a lawyer.
-
-## Development
-
-```bash
-npm install
-npm run dev      # local preview
-npm run build    # production build in dist/
-```
-
-Pushing to `main` builds and deploys through `.github/workflows/deploy.yml` (Pages source: GitHub Actions).
+- **Satoshi** by the Indian Type Foundry, loaded from [Fontshare](https://www.fontshare.com) under the ITF Free Font License. This is the site's only outside request, and it's disclosed in the privacy policy.
+- **Inter** (fallback text font) and **Archivo Black** (safety sign and logo), embedded in the page under the SIL Open Font License 1.1 (`licenses/OFL.txt`).
+- Icons and blueprint drawings are original to this site.
+- No cookies, analytics or tracking.
